@@ -22,7 +22,13 @@ permissions: {}
 # a patched version exists.
 env:
   ACCEPTED_ADVISORIES: |-
-    GHSA-fc5q-39xc-vjpf 2026-12-18 picomatch ReDoS, no patched release (<= 4.0.7 affected); reached only through the dev tools tsup and vitest, which match repository-defined globs, and @scrape-do/sdo-client ships no dependencies
+    GHSA-42h4-gpjh-8xhf 2027-01-22 domutils removeSubsets() CPU use; fixed only in domutils 4.1.0, which cheerio 1.2.0 (latest) cannot use: it pins ^3.2.2 and an override breaks css-select 5; dev-only through cheerio in tests, and @scrape-do/sdo-client ships no dependencies
+    GHSA-67qx-9g9r-35qr 2027-01-22 domutils getFeed() media multiplication; fixed only in domutils 4.1.0, which cheerio 1.2.0 (latest) cannot use: it pins ^3.2.2 and an override breaks css-select 5; dev-only through cheerio in tests, and @scrape-do/sdo-client ships no dependencies
+    GHSA-5pwf-qwq7-cwxj 2027-01-22 domutils findOne() stack overflow on deep nesting; fixed only in domutils 4.1.0, which cheerio 1.2.0 (latest) cannot use: it pins ^3.2.2 and an override breaks css-select 5; dev-only through cheerio in tests, and @scrape-do/sdo-client ships no dependencies
+    GHSA-f3vc-4w2g-4762 2027-01-22 domutils text extraction stack overflow on deep nesting; fixed only in domutils 4.1.0, which cheerio 1.2.0 (latest) cannot use: it pins ^3.2.2 and an override breaks css-select 5; dev-only through cheerio in tests, and @scrape-do/sdo-client ships no dependencies
+    GHSA-pvqx-4ghw-x6gp 2027-01-22 domutils quadratic node position comparison; fixed only in domutils 4.1.0, which cheerio 1.2.0 (latest) cannot use: it pins ^3.2.2 and an override breaks css-select 5; dev-only through cheerio in tests, and @scrape-do/sdo-client ships no dependencies
+    GHSA-qx47-vpjg-465w 2027-01-22 domutils quadratic find() on deep nesting; fixed only in domutils 4.1.0, which cheerio 1.2.0 (latest) cannot use: it pins ^3.2.2 and an override breaks css-select 5; dev-only through cheerio in tests, and @scrape-do/sdo-client ships no dependencies
+    GHSA-wp8c-jm64-5g84 2027-01-22 parse5 low-surrogate pairing DoS; fixed only in parse5 8.1.1, outside the ^7 range of cheerio 1.2.0 (latest) and its parse5 tree adapter; dev-only through cheerio in tests, and @scrape-do/sdo-client ships no dependencies
 
 # Every job runs on GitHub-hosted runners except Scorecard, which reads the
 # repository through the GitHub API: the org's IP allow list only accepts
